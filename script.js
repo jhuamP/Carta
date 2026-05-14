@@ -71,3 +71,58 @@ function spawnHeart(container) {
         spawnHeart(container);
     }, animationDuration * 1000);
 }
+
+// Forgiveness Interactive Section Logic
+let noClickCount = 0;
+const noTexts = [
+    "¿No hay esperanza para mí?",
+    "No quiero perderte",
+    "¡Piénsalo bien por favor!",
+    "Si dices que no, me pondré a llorar",
+    "¡No me hagas esto!",
+    "Vale, dejaré de insistir..."
+];
+
+function moveNoButton() {
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    
+    // Change position of NO button
+    const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+    const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+    
+    const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+    
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = randomX + 'px';
+    btnNo.style.top = randomY + 'px';
+
+    // Increase size of YES button
+    let currentScale = parseFloat(btnYes.style.transform.replace('scale(', '').replace(')', '')) || 1;
+    btnYes.style.transform = `scale(${currentScale + 0.3})`;
+    btnYes.style.margin = `${(currentScale * 5)}px`;
+    
+    // Change text of NO button
+    if (noClickCount < noTexts.length) {
+        btnNo.innerText = noTexts[noClickCount];
+    }
+    
+    noClickCount++;
+
+    // Desaparecer por completo después de varios intentos
+    if (noClickCount >= 6) {
+        btnNo.style.display = 'none'; 
+    }
+}
+
+function acceptForgiveness() {
+    document.getElementById('forgiveness-img').src = 'assets/happy_cat.png';
+    document.getElementById('forgiveness-question').innerText = "¡Gracias por perdonarme! Prometo mejorar ❤️";
+    document.getElementById('buttons-container').style.display = 'none';
+    
+    // Generar más corazones como celebración
+    createFloatingHearts();
+    createFloatingHearts();
+    createFloatingHearts();
+}
