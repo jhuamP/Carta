@@ -83,7 +83,11 @@ const noTexts = [
     "Vale, dejaré de insistir..."
 ];
 
-function moveNoButton() {
+function moveNoButton(event) {
+    if (event && event.type === 'touchstart') {
+        event.preventDefault(); // Previene el tap accidental si ya se movió
+    }
+    
     const btnNo = document.getElementById('btn-no');
     const btnYes = document.getElementById('btn-yes');
     
