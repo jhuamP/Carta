@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating background hearts container -->
+    <div id="hearts-container"></div>
+
+    <div id="envelope-screen" class="screen active">
+        <div class="envelope-wrapper">
+            <div class="envelope" onclick="openEnvelope()">
+                <div class="envelope-top"></div>
+                <div class="envelope-front"></div>
+                <div class="heart"></div>
+            </div>
+            <p class="instruction-text">Toca para abrir ✨</p>
+        </div>
+    </div>
+
+    <div id="content-screen" class="screen">
+        <div class="content-container">
+            <div class="message-section">
+                <h1>Para el amor de mi vida Oruguita:</h1>
+                <p>Sé que las cosas no han estado fáciles y hemos tenido nuestros altibajos. Hoy debería ser un día muy
+                    importante y feliz para ambos, y sé que estamos un poco mal. Quiero pedirte perdón de corazón por
+                    mis errores y por no haber estado a la altura de lo que mereces en este momento. Mi intención jamás
+                    ha sido lastimarte.</p>
+                <p>A pesar de todo, quiero que sepas que mis sentimientos por ti son reales y profundos. Si pudiera
+                    elegir un lugar seguro, siempre sería a tu lado. Cuanto más tiempo estoy contigo, más te amo, y
+                    estoy dispuesto a mejorar para que lo nuestro siga creciendo sano y fuerte.</p>
+                <p class="signature">— Te amo inmensamente.</p>
+            </div>
+
+            <div class="tree-section">
+                <img src="assets/heart_tree.png" alt="Árbol de corazones">
+            </div>
+
+            <div class="counter-section">
+                <p class="counter-title">Nuestra historia comenzó el 14 de febrero de 2025...</p>
+                <div class="counter" id="time-counter">
+                    <div class="counter-item">
+                        <span id="days" class="number">0</span>
+                        <span>días</span>
+                    </div>
+                    <span class="heart-icon">💖</span>
+                    <div class="counter-item">
+                        <span id="hours" class="number">0</span>
+                        <span>horas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="minutes" class="number">0</span>
+                        <span>min</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="seconds" class="number">0</span>
+                        <span>seg</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
